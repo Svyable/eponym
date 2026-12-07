@@ -35,10 +35,10 @@ Names here are working handles, not eponyms in the historical sense. They do not
 
 ### Finite-prime saturation
 **Obstacle:** A lower bound from an Euler product need not be sharp if its worst local residue patterns cannot occur together.
-**Move:** Realize any finite list of worst local patterns with genuinely valid seeds, then take the prime cutoff to infinity.
+**Move:** Prescribe the small-prime patterns; at large primes forbid collisions as well as the original conflicts.
 **Needs:** Local compatibility on the prescribed primes and a positive-density extension lemma at the other primes.
 **Breaks if:** The extension lemma lacks global tail control, or an argument needs a uniform bound on the size of the realizing seeds.
-**Example and status:** [Erdős #1103/#1109: squarefree extension pressure](erdos/squarefree-extension-pressure.md). Written proof of the exact infimum of the legal-extension density for a seed of size k, with its leading exponential rate. This does not settle the infinite growth question.
+**Example and status:** [Erdős #1103/#1109: squarefree extension pressure](erdos/squarefree-extension-pressure.md). Written proof of the exact minimum of the legal-extension density for a seed of size k, with its leading exponential rate. This does not settle the infinite growth question.
 
 ## Entry template
 
