@@ -1,16 +1,16 @@
 # Squarefree extension pressure (Erdős #1103/#1109)
 
-**Written proof of a separate subproblem.** Given a finite nonempty set A of positive integers whose pair sums (including diagonal sums) are squarefree, how sparse can the set of legal one-point extensions be? There is an exact answer for the **infimum over seeds of a given cardinality**, even though Erdős #1103's infinite growth question is open.
+**Written proof of a separate subproblem.** Given a finite nonempty set A of positive integers whose pair sums (including diagonal sums) are squarefree, how sparse can the set of legal one-point extensions be? There is an exact answer for the **minimum over seeds of a given cardinality**, even though Erdős #1103's infinite growth question is open.
 
 For k≥1 let δ(A) be the natural density of integers x>max A such that A∪{x} again has squarefree sums. Put r_p(A)=|A mod p²|. Then
 
     δ(A) = (1/4) ∏_(p odd prime) [1−(1+r_p(A))/p²],
 
-and the infimum over all admissible seeds A of size k is
+and the minimum over all admissible seeds A of size k is
 
     δ_k = (1/4) ∏_(p odd prime) [1−(1+min(k,(p²−1)/2))/p²].
 
-In fact, −log δ_k ∼ 4 log(1+√2) √k/log k as k→∞. This is an infimum, not a claim of an attaining seed, a finite uniform threshold for counting extensions, or a resolution of #1103.
+In fact, −log δ_k ∼ 4 log(1+√2) √k/log k as k→∞. The minimum is attained at every k. This does not give a uniform threshold for counting extensions or resolve #1103.
 
 ## Local counts and passage to actual integers
 
@@ -18,11 +18,15 @@ Because 2a is squarefree, every a is odd and squarefree. Since a+a′ must avoid
 
 For primes up to Y, the Chinese remainder theorem gives exactly the finite product as a periodic density. For larger odd primes, each equation x+a≡0 mod p², with a∈A∪{0}, has at most X/p²+1 solutions up to X. Only p≤√(X+max A) can matter. The discrepancy divided by X is therefore at most (k+1)Σ_(p>Y)p⁻²+o(1) at fixed A and Y. Take X→∞ then Y→∞. This also proves the conditional formula when x is prescribed modulo a fixed product of prime squares, provided the prescribed classes do not violate the corresponding local tests: impose those classes exactly in the finite CRT calculation; the same absolute tail estimate applies.
 
-## Why the product is the exact infimum
+## Why the product is a minimum
 
-Fix any finite prime cutoff Y. At each odd p≤Y, select min(k,(p²−1)/2) nonzero representatives of distinct opposite pairs. Assign these residues surjectively to k labeled slots, independently at each prime; put every slot in class 1 modulo 4. Fill the slots in order with increasing positive integers. For the next slot, its prescribed classes are already compatible with the diagonal and all preceding slots at every prescribed prime. At the other primes the preceding valid seed again forbids at most (p²+1)/2 residues. The conditional density argument above supplies infinitely many choices because its Euler product is positive: finitely many factors are positive, and the remaining deficits have a convergent sum. This also works for the empty seed with the prescribed class 1 modulo 4. Hence every finite list of saturated local projections can be realized by one genuinely squarefree-summing seed, not only by an abstract CRT residue vector.
+Set Y=√(2k+1). For each odd p≤Y, choose (p²−1)/2 nonzero representatives of distinct opposite pairs, and assign them surjectively to k labeled slots independently at each prime. Put every slot in class 1 modulo 4. Fill the slots in order with increasing positive integers, with one stronger requirement: for every odd p>Y, a new x must avoid all residues 0, ±a (mod p²) with a already in the seed. Including −a preserves squarefree sums, while including +a prevents a collision in the projection modulo p².
 
-For that seed, δ(A) is at most (1/4) times the product of the target factors through Y, since the remaining factors are ≤1. Taking Y→∞ proves equality for the infimum. The two-sided logarithmic order follows by splitting at √(2k+2). Up to that cutoff every factor is (p²−1)/(2p²), so the contribution has order π(√(2k+2)). Above the cutoff the sum of negative logs is O(k Σ_(p>√(2k+2))p⁻²)=O(√k/log(k+2)) by partial summation and the prime-counting upper bound.
+The prescribed small-prime classes are internally legal. At each unprescribed prime, after j<k slots are filled, at most 1+2j≤2k−1 residues are forbidden while p²>2k+1. The same conditional CRT-and-tail proof applies to the finitely many linear translates x, x+a, and x−a: with x>max A they are all positive, and their excluded tails have sum O(k∑_(p>Z)p⁻²)+o(1) after truncating at any Z≥Y. The corresponding product is therefore positive, and each slot has infinitely many legal choices. Thus the seed saturates every small-prime projection and has k distinct residues simultaneously at every large prime. Every local factor is exactly the minimum factor, so the bound is achieved.
+
+For a small exact witness, k=4 is attained by A={1,29,57,85}: all entries are 1 modulo 4, fill classes 1,2,3,4 modulo 9, and have differences 28,56,84, none divisible by an odd prime square. The distinct pair sums including diagonals are 2,30,58,86,114,142,170, all squarefree.
+
+The two-sided logarithmic order follows by splitting at √(2k+2). Up to that cutoff every factor is (p²−1)/(2p²), so the contribution has order π(√(2k+2)). Above the cutoff the sum of negative logs is O(k Σ_(p>√(2k+2))p⁻²)=O(√k/log(k+2)) by partial summation and the prime-counting upper bound.
 
 ## Leading constant
 
@@ -34,6 +38,6 @@ Indeed on each fixed [1,T], the counting measures of p/x divided by x/log x conv
 
 ## Reusable move and scope
 
-Working name: **finite-prime saturation**. Start with an Euler product of local constraints; to prove its extremal value is sharp, realize all the worst local projections on each finite list of primes, then let the list grow. Here the conditional positive-density lemma is what turns local data into globally valid finite seeds. This does not give a uniform bound on the size of those seeds or on the first legal extension; that is why it does not give a growth resolution.
+Working name: **finite-prime saturation**. Start with an Euler product of local constraints. Realize the finitely many small-prime extremizers by prescribing residues. Enforce every large-prime extremizer by forbidding collisions as well as the original conflicts, whenever the enlarged excluded set is still smaller than the modulus. Here the conditional positive-density lemma turns this simultaneous prescription into a genuine minimizing seed. This does not give a uniform bound on the size of those seeds or on the first legal extension; that is why it does not give a growth resolution.
 
 Known background: [van Doorn and Tao, §1.3](https://arxiv.org/html/2512.01087v2#S1.SS3) uses opposite-residue exclusion and studies growth; [the first version](https://arxiv.org/html/2512.01087v1#S1.SS3) includes the subexponential construction. [Formal Conjectures PR #8421](https://github.com/google-deepmind/formal-conjectures/pull/8421) already covers the main #1103 statements, so this supplement is distinct. No novelty or Lean verification claim is made. A narrow Lean target is the finite opposite-pair count; the density and sharpness are separate.
