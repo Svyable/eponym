@@ -10,7 +10,7 @@ and the minimum over all admissible seeds A of size k is
 
     δ_k = (1/4) ∏_(p odd prime) [1−(1+min(k,(p²−1)/2))/p²].
 
-In fact, −log δ_k ∼ 4 log(1+√2) √k/log k as k→∞. The minimum is attained at every k. This does not give a uniform threshold for counting extensions or resolve #1103.
+In fact, −log δ_k ∼ 4 log(1+√2) √k/log k as k→∞. One infinite sequence attains the minimum at **every** prefix size k. This does not give a uniform threshold for counting extensions or resolve #1103.
 
 ## Local counts and passage to actual integers
 
@@ -20,9 +20,9 @@ For primes up to Y, the Chinese remainder theorem gives exactly the finite produ
 
 ## Why the product is a minimum
 
-Set Y=√(2k+1). For each odd p≤Y, choose (p²−1)/2 nonzero representatives of distinct opposite pairs, and assign them surjectively to k labeled slots independently at each prime. Put every slot in class 1 modulo 4. Fill the slots in order with increasing positive integers, with one stronger requirement: for every odd p>Y, a new x must avoid all residues 0, ±a (mod p²) with a already in the seed. Including −a preserves squarefree sums, while including +a prevents a collision in the projection modulo p².
+In fact every minimizing seed extends to another one, and therefore minimizers can be nested. Start with A={1}, which minimizes every odd-prime factor for k=1. Suppose a minimizing seed A has size k. It must attain every local maximum for r_p(A): a strict loss at even one prime raises that factor strictly while no other factor can fall below its positive target.
 
-The prescribed small-prime classes are internally legal. At each unprescribed prime, after j<k slots are filled, at most 1+2j≤2k−1 residues are forbidden while p²>2k+1. The same conditional CRT-and-tail proof applies to the finitely many linear translates x, x+a, and x−a: with x>max A they are all positive, and their excluded tails have sum O(k∑_(p>Z)p⁻²)+o(1) after truncating at any Z≥Y. The corresponding product is therefore positive, and each slot has infinitely many legal choices. Thus the seed saturates every small-prime projection and has k distinct residues simultaneously at every large prime. Every local factor is exactly the minimum factor, so the bound is achieved.
+For odd primes with p²≤2k+1, the projection is already saturated. Prescribe x to be in any one occupied class there; this is legal and retains the local maximum for k+1. Prescribe the seed's class modulo 4 as well. For every other odd prime forbid 0 and both ±a modulo p² for each a∈A. Excluding −a preserves squarefree sums; excluding +a ensures x is a new residue. There are at most 2k+1 excluded classes and p²>2k+1, so no prime is obstructed. The conditional CRT-and-tail proof applies to the positive integer translates x, x+a and x−a for x>max A. Beyond a truncation Z, their total discarded density is O(k∑_(p>Z)p⁻²)+o(1), and the conditional Euler product is positive. Hence infinitely many integers make legal extensions satisfying these additional conditions. At each unsaturated prime the new projection size is k+1, exactly its new maximum. All local factors are therefore minimized again, so induction yields an infinite sequence with every prefix minimizing.
 
 For a small exact witness, k=4 is attained by A={1,29,57,85}: all entries are 1 modulo 4, fill classes 1,2,3,4 modulo 9, and have differences 28,56,84, none divisible by an odd prime square. The distinct pair sums including diagonals are 2,30,58,86,114,142,170, all squarefree.
 
