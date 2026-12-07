@@ -31,6 +31,15 @@ Names here are working handles, not eponyms in the historical sense. They do not
 **Breaks if:** Injectivity is lost or the initial-segment estimate is extrapolated to the full radius.
 **Example and status:** [Erdős #514: central short-ascent bound](https://github.com/Svyable/erdos-514/blob/bff778de891986b4d1d4dd51ca15fe7722b0c38a774c70bb89b686f8b8c450bd/research/ShortAscentKoebeCentral.md). Written proof using classical Koebe quarter. The existing external Lean proof has not been replayed on the Erdős repository's pin.
 
+## When local obstructions might not coexist globally
+
+### Finite-prime saturation
+**Obstacle:** A lower bound from an Euler product need not be sharp if its worst local residue patterns cannot occur together.
+**Move:** Realize any finite list of worst local patterns with genuinely valid seeds, then take the prime cutoff to infinity.
+**Needs:** Local compatibility on the prescribed primes and a positive-density extension lemma at the other primes.
+**Breaks if:** The extension lemma lacks global tail control, or an argument needs a uniform bound on the size of the realizing seeds.
+**Example and status:** [Erdős #1103/#1109: squarefree extension pressure](erdos/squarefree-extension-pressure.md). Written proof of the exact infimum of the legal-extension density for a seed of size k, with its leading exponential rate. This does not settle the infinite growth question.
+
 ## Entry template
 
 - Working name and the obstacle in plain language
