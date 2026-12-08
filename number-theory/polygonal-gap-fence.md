@@ -86,3 +86,7 @@ Priority target: m=5, j=3, k=57. Completing the square converts its universality
 ## Reuse and failure modes
 
 The move works whenever the third summand has a parameter-independent initial segment followed by a parameter-dependent growing threshold. A gap in the sum of the other components plus that initial segment forces an upper bound on the parameter. It fails if a missing value is only apparent because an index ray was truncated incorrectly, if negative summands allow cancellation, or if the initial segment is not uniform. The finite certificate must include bounds on every witness, not just the desired parameter.
+
+## Follow-up
+
+[Inert-prime prefix obstruction](inert-prime-prefix-obstruction.md): an exact Eisenstein-norm characterization, a written CRT proof that no fixed finite third-index menu can suffice, a 100-million exhaustive scan, and a sharp witness requiring index 32. The linked Lean candidate remains unverified.
