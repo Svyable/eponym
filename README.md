@@ -212,3 +212,17 @@ The public field guide is distinct from the private theorem-candidate workflow. 
 **Needs:** The radial form of Hayman's theorem (a fast-growing entire function can be slow on every path); Laplace-integral spikes in disjoint sectors.
 **Breaks if:** The envelope cannot be kept sub-exponential on some escaping path, or the radial maxima do not clear the menu's thresholds.
 **Example and status:** [Erdős #514: radial envelope lemma](https://github.com/Svyable/erdos-514/blob/main/paper/dominating-number-menu.tex). Lemma `envelope` in the same note; the lower-bound half of the 𝔡 classification. Written proof with a compressed sketch; the full version is in the repo's `paper/erdos514.tex`.
+
+## When a finite menu of additive shifts appears to cover everything
+
+### Inert-prime shift fence
+
+**Obstacle:** Exact scans suggest that a small fixed set of third indices may suffice in a universal ternary polygonal sum. A finite prefix cannot establish this.
+
+**Move:** Complete the square in the first two summands. Assign a distinct inert prime to each shift in the proposed finite menu. Use CRT modulo the squares of those primes to force the corresponding binary norms to have valuation one. An inert prime dividing a binary norm divides both coordinates, so valuation one is impossible.
+
+**Needs:** An exact binary-norm identity, infinitely many suitable inert primes not dividing the affine scaling coefficient, and a finite menu. For exact membership in the A255916 bases, the parity and congruence conditions must also recover the original signed and ordinary index domains.
+
+**Breaks if:** A prime splits or ramifies, a scaling coefficient is noninvertible, or the argument is used to exclude an unbounded menu. Excluding all indices up to B does not imply that the full ternary sum fails.
+
+**Example and status:** [A255916 binary norm reduction and CRT obstruction](https://github.com/Svyable/formal-conjectures/blob/f27837c89e1cf060f65f715b9b2ff6d242acc6a5/research/oeis-a255916/BINARY-NORM.md). Written proof: for each of the nine unlisted triples and every B, infinitely many n admit no representation with third index at most B. Exact C++ replay found no unrestricted gap through 100,000,000 for any triple; independent binary membership checks agreed through 100,000. CRT certificates exclude indices 0–33 at explicit large integers. The [Lean algebraic core](https://github.com/Svyable/formal-conjectures/blob/f27837c89e1cf060f65f715b9b2ff6d242acc6a5/research/oeis-a255916/NormObstruction.lean) is a candidate, not kernel-replayed. The original conjectures remain open. Classical inputs: quadratic norm anisotropy, binary form classification, Dirichlet's theorem, CRT. No novelty or priority claim. AI assistance: ChatGPT GPT-6.2.
