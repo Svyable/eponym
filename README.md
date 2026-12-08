@@ -73,14 +73,70 @@ Names here are working handles, not eponyms in the historical sense. They do not
 **Breaks if:** The larger witness may exceed the upper bound, or if a proposed factor equals the number it divides. Passing one boundary test does not imply the universal property.
 **Example and status:** [Erdős #17 — boundary obstruction](erdos/cluster-prime-boundary-obstruction.md). The written argument excludes every integer of the form (210k+97) from being a cluster prime. The [Lean candidate](https://github.com/Svyable/formal-conjectures/blob/f51cdd502376dba6eba147648e0f3ebcd0e5a3ac/FormalConjectures/ErdosProblems/17.lean) is committed; [PR #4](https://github.com/Svyable/formal-conjectures/pull/4) awaits pinned-toolchain verification. The infinitude conjecture remains open. Boundary restrictions are classical; see Elsholtz (2003). No priority claim.
 
-## When a parameter search has no apparent upper bound
 
-### Polygonal gap fence
-**Obstacle:** Universality is classified over arbitrarily large polygonal orders, so a finite numerical search cannot exclude all untested pairs.
-**Move:** Identify an integer missed by the first summands plus the parameter-independent initial values of the remaining summand. Its next value then forces a finite upper bound on the parameter.
-**Needs:** Nonnegative summands, a uniform initial segment, and exhaustive bounds on the indices for the gap witness.
-**Breaks if:** Signed summands permit cancellation, a negative index ray is missed, or the parameter changes the initial segment.
-**Example and status:** [Sun's polygonal classifications](number-theory/polygonal-gap-fence.md). Written finite reduction to 285 pairs; exact Python screening rules out 166 and leaves nine unlisted survivors. The [Lean candidate](https://github.com/Svyable/formal-conjectures/pull/5) is not yet kernel checked. No universality, novelty or priority claim.
+## When an infinite parameter search has a small missing value
+
+### First-gap cutoff
+
+**Obstacle:** Universality of a sum of three polygonal numbers is conjecturally classified by an infinite set of ordered parameters. A search over a large but arbitrary order bound cannot exclude all orders outside it.
+
+**Move:** For ordinary order $k$, the values at indices zero and one are 0 and 1, and every subsequent value is at least $k$. If $n$ is missing from the sum with the third summand restricted to $\{0,1\}$, every order $k>n$ fails at that same $n$. Apply the idea first to both ordinary summands, then to the third summand row by row.
+
+**Needs:** Nonnegative summands; the signed generalized index must still be allowed in both directions; a proved lower bound on each summand beyond its initial indices.
+
+**Breaks if:** Negative summands permit cancellation, or the third index is generalized rather than ordinary (its value at index -1 is $k-3$). Passing a finite test does not establish universality.
+
+**Example and status:** [Sun's OEIS A255916](https://oeis.org/A255916), following [upstream issue 9678](https://github.com/google-deepmind/formal-conjectures/issues/9678). The following written reduction and exact computation reduce the infinite ordered search to 119 surviving triples, including the nine unlisted triples already reported in that issue. No novelty, universality, or independent Lean verification is claimed. The [candidate Lean implementation](https://github.com/Svyable/formal-conjectures/commit/8af1d5e8953925a0b04a98c791160de1a68ba86a) encodes the analytical cutoffs; compilation and axiom audit are pending. AI assistance: ChatGPT GPT-6.2.
+
+**Proof and replay.** Write $P_m(x)=((m-2)x^2-(m-4)x)/2$. For $x\ge 2$, $P_m(x)=(m-2)x(x-1)/2+x\ge m$. For $m=5,7$ and integer $z$, $P_m(z)\ge |z|$: both $z(z-1)$ and $z(z+1)$ are nonnegative, and expanding the two inequalities proves the claim. In particular, to represent $n$, signed indices satisfy $|z|\le n$ and ordinary indices satisfy $0\le x,y\le n$. If $j>10$ and $k\ge j$, both ordinary summands are restricted to 0 or 1 at $n=10$; the generalized values at most ten are $0,1,2,5,7$ for $m=5$ and $0,1,4,7$ for $m=7$. Neither list plus $\{0,1,2\}$ contains ten. Thus $3\le j\le 10$. For each row, the first gap of $G_m+P_j+\{0,1\}$ gives an upper bound for $k$.
+
+| m | j=3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 65 | 34 | 33 | 10 | 11 | 18 | 18 | 19 |
+| 7 | 51 | 42 | 11 | 12 | 10 | 11 | 12 | 16 |
+
+The rectangle is reduced to 164 pairs for $m=5$ and 121 for $m=7$ (including row cutoffs). Exact tests through 2000 eliminate 97 and 69 pairs respectively, with largest first gaps 923 and 1722. Surviving pairs are exactly Sun's listed pairs plus $(3,57)$ for $m=5$ and $(3,34),(3,35),(3,36),(3,37),(3,38),(3,40),(3,43),(4,38)$ for $m=7$. This is a necessary condition only.
+
+Replay using Python 3 and no third-party dependencies:
+
+```python
+from itertools import product
+
+def p(m, x):
+    return ((m - 2)*x*x - (m - 4)*x)//2
+
+def values(m, n, signed=False):
+    return {p(m, x) for x in range(-n if signed else 0, n+1)
+            if 0 <= p(m, x) <= n}
+
+def sums(a, b, n):
+    return {x+y for x, y in product(a, b) if x+y <= n}
+
+def scan(m, n=2000):
+    caps = {}
+    for j in range(3, 11):
+        covered = sums(sums(values(m, 100, True), values(j, 100), 100),
+                       {0, 1}, 100)
+        caps[j] = min(set(range(101)) - covered)
+    survivors, excluded = [], []
+    for j, cap in caps.items():
+        base = sums(values(m, n, True), values(j, n), n)
+        for k in range(j, cap+1):
+            missing = set(range(n+1)) - sums(base, values(k, n), n)
+            if missing:
+                excluded.append((j, k, min(missing)))
+            else:
+                survivors.append((j, k))
+    return caps, survivors, excluded
+
+for m, count, failures, last_gap in [(5, 67, 97, 923), (7, 52, 69, 1722)]:
+    caps, survivors, excluded = scan(m)
+    assert (len(survivors), len(excluded), max(t[2] for t in excluded)) == (
+        count, failures, last_gap)
+    print(m, caps, survivors)
+```
+
+The same counts and maximum gaps were reproduced with a separate bitset implementation. Remaining work: prove or refute universality for at least one unlisted surviving pair, with the ordinary-index restrictions preserved. See the [supplementary gap-fence note](number-theory/polygonal-gap-fence.md) for tighter witness bounds (13 signed indices and 11 ordinary indices), a second replay, and the quadratic-form target for (5,3,57). A congruence-class reduction to a ternary quadratic form must not silently replace nonnegative ordinary indices by arbitrary integers.
 
 ## Private discovery intake
 
