@@ -151,6 +151,24 @@ The same counts and maximum gaps were reproduced with a separate bitset implemen
 
 The public field guide is distinct from the private theorem-candidate workflow. See [Private Eponym — draft intake and publication specification](PRIVATE_EPONYM.md) for the proposed Markdown spread, JSON interchange format, evidence, review and explicit release controls. Do not commit private research payloads to this public repository.
 
+## When global estimates leave room for one bad run
+
+### Square-root blind spot
+**Obstacle:** Global Fourier and moment bounds show failures are rare, but the goal is to rule out even one long run.  
+**Move:** Mask a sparse block across all large cutoffs. Removing O(√N) coefficients of size O(1/N) changes the normalized transform by O(N⁻¹ᐟ²), while the mask can create a run of length √N. Preserve monotonicity and fixed-cutoff data to see which steps survive.  
+**Needs:** A global error budget that tolerates this perturbation, and local witnesses that depend on the masked block.  
+**Breaks if:** The argument uses the exact local product structure. The masked predicates are not genuine rough numbers.  
+**Example and status:** [Erdős #460: clustering barrier](https://github.com/Svyable/erdos-460/blob/6f4fd07ed791b82dd840684d4a44b741fbd668de/research/ClusterFourierBarrier.md). Written countermodel with exact finite replay. It refutes a proof strategy, not #460.
+
+## When an error budget is sharp near a threshold but too expensive everywhere
+
+### Two-cutoff margin
+**Obstacle:** A monotone model margin should absorb several errors, but a global error bound loses the leading constant at the first cutoff.  
+**Move:** Pay the sharp budget at the first cutoff. Put a second cutoff where the larger margin can afford the coarse budget, and use monotonicity to carry that margin through the rest of the range.  
+**Needs:** A monotone margin and uniform error budgets on both pieces.  
+**Breaks if:** The larger budget is already needed near the first cutoff or the margin can fall after the second one.  
+**Example and status:** [Erdős #855: two-cutoff assembly](https://github.com/Svyable/formal-conjectures/blob/6fd79aa45e11484e206efc2cb66820aa6298fc9f/research/erdos-855/Reduction.lean). The abstract transfer is Lean-checked with standard axioms. The application to the published RH variants of Chahal–Elma–Fellini–Vatwani–Vo is not yet fully Lean-checked.
+
 ## Entry template
 
 - Working name and the obstacle in plain language
