@@ -56,3 +56,7 @@ The dependency-free [verify-57.py](verify-57.py) checks primality by trial divis
 ## Next mathematical boundary
 
 A genuine universality proof must locate an admissible Eisenstein norm among the growing, quadratically spaced values 6(n−P_57(y))+1. A mere local congruence check or any constant upper bound for y is insufficient. A possible route is a uniform representation theorem for the corresponding ternary lattice coset with a one-sided third coordinate; any sign-changing or genus argument must verify that exact coset and sign restriction. Classical norm characterization is not itself such a theorem.
+
+## Quantitative follow-up
+
+[Logarithmic obstructions to bounded-index polygonal representations](logarithmic-polygonal-obstruction.md) strengthens the fixed-prefix result: for each fixed third order k≥3, there are targets of size at most exp(O_k(Y)) that defeat every third index up to Y. Written proof and finite certificate replay; independent recognition and Lean verification pending.
