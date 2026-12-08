@@ -185,3 +185,21 @@ The public field guide is distinct from the private theorem-candidate workflow. 
 - What fails when an input is removed
 - Example with a permanent source link
 - Prior art and verification status
+
+## When one comparison must work for every function, but comparisons depend on the function
+
+### Dominating-family step menu
+**Obstacle:** A universal comparison menu must handle every algebraically transcendental entire $f$, but the comparison that works for a given $f$ is built from that $f$'s own path to infinity. No single comparison can serve all $f$.
+**Move:** Build one adaptive comparison $D$ per $f$ from its path, extract the integer thresholds $a(n)$ where $D$ first exceeds $n$, and dominate the threshold sequence with a member $h$ of a dominating family. Convert each dominating sequence into a nondecreasing step function $P_h$ that jumps at $\max(n, h(n))$. The family $\{P_h\}$ is then a universal menu whose size is the dominating number.
+**Needs:** A path to infinity per $f$ on which $|f| \to \infty$ (part (i) of Erdős 514); a dominating family in $\mathbb{N}^\mathbb{N}$; the dictionary between integer threshold sequences and step comparisons.
+**Breaks if:** No dominating family of the claimed size exists, or the thresholds of some $f$ escape every member of the family.
+**Example and status:** [Erdős #514: exact size of a universal comparison menu is the dominating number](https://github.com/Svyable/erdos-514/blob/main/paper/dominating-number-menu.tex). The classification is Lean-proved (`exact_threshold_unconditional`, axiom-clean) and the note is the upper-bound half. The dominating number is uncountable, so no countable menu is universal.
+
+## When one function must defeat every member of a candidate menu at once
+
+### Radial envelope
+**Obstacle:** To show no smaller menu is universal, a single function must defeat every comparison in the candidate family simultaneously, growing fast in the radial maximum while staying slow along every escaping path.
+**Move:** Given any growth target $g$, build a transcendental entire $f$ with $M_f(n) \ge g(n) + e^n$ at integers, but with $|f(\gamma(t))| \le \exp(|\gamma(t)|^C)$ along every escaping path on which $|f| \to \infty$. The radial maxima defeat the menu's thresholds; the pathwise envelope keeps $f$ below every comparison the menu could offer.
+**Needs:** The radial form of Hayman's theorem (a fast-growing entire function can be slow on every path); Laplace-integral spikes in disjoint sectors.
+**Breaks if:** The envelope cannot be kept sub-exponential on some escaping path, or the radial maxima do not clear the menu's thresholds.
+**Example and status:** [Erdős #514: radial envelope lemma](https://github.com/Svyable/erdos-514/blob/main/paper/dominating-number-menu.tex). Lemma `envelope` in the same note; the lower-bound half of the 𝔡 classification. Written proof with a compressed sketch; the full version is in the repo's `paper/erdos514.tex`.
