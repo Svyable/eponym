@@ -36,6 +36,48 @@ Let x=√(2k). The primes p≤x contribute π(x) log 2+O(1), since the extra log
 
 Indeed on each fixed [1,T], the counting measures of p/x divided by x/log x converge on intervals to Lebesgue measure by the prime number theorem; finite step approximations suffice. The tail t>T is O(1/T) uniformly for large x, by −log(1−1/(2t²))≪t⁻² and the prime-counting upper bound. If b=1/√2, integration by parts evaluates the displayed coefficient as b log((1+b)/(1−b))=√2 log(1+√2). Finally x/log x∼2√(2k)/log k.
 
+## The square-root crossover and the coefficient 8√2
+
+**Written derivation; proof-method coefficient, not an intrinsic growth constant.** The same local cap that determines the minimum density also produces a useful balance of first moments. Write K=k+1, z=√(2K), and let g_p^*=(1+min(k,(p²−1)/2))/p² be the largest possible forbidden fraction at an odd prime.
+
+Below z, opposite-pair symmetry limits the forbidden fraction to approximately 1/2. Above z, the cardinality of the seed limits it to K/p². The transition is where these restrictions meet: p²/2=K. The bounded sum of the corrections 1/(2p²), and the possible change at the single threshold p²=2k+2, do not affect the leading order.
+
+By the prime number theorem and partial summation, Σ_(p>z) p⁻² ∼ 1/(z log z). Hence the two contributions balance:
+
+    Σ_(odd p≤z) g_p^* ∼ (1/2)π(z) ∼ √2 √k/log k,
+    Σ_(p>z) g_p^*   ∼ K/(z log z) ∼ √2 √k/log k.
+
+In particular the extremal first moment satisfies
+
+    λ_k^* = Σ_(p odd) g_p^* ∼ 2√2 √k/log k.
+
+Both leading contributions are attained by the minimizing seeds constructed above. For an arbitrary seed, the corresponding first moment is at most λ_k^*. Equality of the two contributions is a property of this extremal envelope, not a claim about every individual seed.
+
+### A reusable proof move: balance the cap against the tail
+
+When a prime-indexed constraint is bounded by both a fixed fraction and an inverse-square cardinality bound, split at their intersection rather than selecting a cutoff arbitrarily. Evaluate the head by prime counting and the tail by partial summation. This identifies the natural first-moment scale and separates structural constants from losses introduced by a counting argument.
+
+Here is why the number 8√2 appears in one Bonferroni design. For a finite block of odd primes let λ=Σ g_p and Π=∏(1−g_p), where g_p is the actual forbidden fraction. Because g_p≤5/9, one has −log(1−g_p)≤(3/2)g_p and Π≥exp(−3λ/2). For j≥4λ+20 the elementary symmetric sum obeys
+
+    e_j(g) ≤ (eλ/j)^j
+           ≤ exp(−(log 4−1)(4λ+20))
+           ≤ Π/100.
+
+Thus an odd truncation degree m chosen as the least odd integer at least 4λ+20 suffices for a small relative main-term error. Its worst-case degree over finite prime blocks is at most
+
+    (8√2+o(1)) √k/log k.
+
+For blocks containing the crossover and extending to y=√k log²(k+2), the extremal first moment has the same leading asymptotic as λ_k^*. The absolute residue-tuple rounding budget can then be bounded using Σ_(p≤y) f_p≤K y and Σ_(j≤m+1)(K y)^j/j!. Taking logarithms, with the uniform degree cap above and Stirling's bound, gives at most (8√2+o(1))√k. The primes beyond y need their own estimate; this calculation alone is not a next-term theorem.
+
+The two factors have different meanings:
+
+- **2√2:** the extremal forbidden-event first-moment coefficient, coming from the equal contributions on either side of the square-root crossover.
+- **4:** a sufficient Bonferroni depth multiplier, chosen to make a relative error small. It is not known or asserted to be optimal.
+
+Their product is 8√2. It should not be confused with the exact density exponent 4 log(1+√2) derived in the preceding section. Nor does it establish that the first legal extension has a gap at either exponential scale. A short-interval proof must control rounding and conditioning on additional prime-square classes, not just the Euler product or its first moment.
+
+The notation also has a personal resonance for the author: 82, a favorite number associated with infinity and infinite love. That association is a mnemonic, not mathematical evidence or a claim of significance beyond the derivation.
+
 ## Reusable move and scope
 
 Working name: **finite-prime saturation**. Start with an Euler product of local constraints. Realize the finitely many small-prime extremizers by prescribing residues. Enforce every large-prime extremizer by forbidding collisions as well as the original conflicts, whenever the enlarged excluded set is still smaller than the modulus. Here the conditional positive-density lemma turns this simultaneous prescription into a genuine minimizing seed. This does not give a uniform bound on the size of those seeds or on the first legal extension; that is why it does not give a growth resolution.
