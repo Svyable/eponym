@@ -49,6 +49,20 @@ Names here are working handles, not eponyms in the historical sense. They do not
 **Breaks if:** The two tail bounds depend on the dimension, or the strip near its lower edge contains spectra that can only occur in smaller dimensions. There the margin vanishes; for n = 33–34 the cover fails near m = 1/4 unless q ≥ 1/6 is enforced.
 **Example and status:** [Kovalev's real upper Hardy inequality (6.6), all n ≥ 3](https://github.com/Svyable/unsolved-math-lab/blob/50767eb6cb6b14099d5b31e8db507b3ec918fefe/research/hardy-matrix-upper/ALL-DIMENSIONS.md), from arXiv:2607.17373 §6. The proof is computer-assisted and unrefereed. An [independent audit](https://github.com/Svyable/unsolved-math-lab/pull/20) found no gap: it replayed the 244 boxes in ball arithmetic and Lean-checked 20 supporting lemmas, including the sandwich and the box coverage. The Lean check ran locally and is not in CI. The extremal-spectrum bound, the monotonicity of F_n and the half-moment integral are checked by hand only.
 
+## When low-genus witnesses constrain the wrong homology classes
+
+### Character-projected adjunction
+
+**Obstacle:** Embedded square-zero tori are available, but the target surfaces whose canonical pairings must vanish are not visibly combinations of those tori.
+
+**Move:** Close the torus classes under a finite symmetry group and take rational character projections. In a one-dimensional character space, one nonzero projected witness spans the whole space. Determine the target surface's character from its stabilizer and normal orientation; when moving between homology and Poincaré dual cohomology, twist by the ambient orientation character. Every linear functional that vanishes on the entire torus orbit then vanishes on the target class.
+
+**Needs:** A finite action preserving the relevant smooth representatives (or independently smoothable translated cycles); square-zero essential tori; rational character decomposition; a verified geometric-to-cellular homology bridge. For the Seiberg–Witten application require a closed oriented smooth four-manifold with b2+>1 and a basic class. The usual adjunction inequality then annihilates each torus individually, including its translates; invariance of the basic class is not required.
+
+**Breaks if:** The projected witness is a boundary, the eigenspace has additional unspanned directions, a vertex link does not admit a smooth disk filling, or the orientation twist is omitted. Vanishing on selected branch classes does not imply all basic classes vanish or that the whole manifold is nonsymplectic.
+
+**Example and status:** [LB-007 four-torus certificate and geometric argument](https://github.com/Svyable/unsolved-math-lab/blob/7f76dca55c13b9aa0c8f59101c70b8550939bbbe/research/4d-topology/LB007-FOUR-TORI.md). Four explicit six-edge polygons have crossing-free link diagrams and nonzero components in four one-dimensional character spaces. The finite checker was author-replayed; the geometric bridge and resulting obstruction to making twenty genus-three branch surfaces symplectic remain independently unreviewed. No Lean verification, novelty or priority claim. Classical inputs: character averaging, Poincaré duality, Seiberg–Witten adjunction (see [Ozsváth–Szabó](https://arxiv.org/abs/math/0005268)), and the [Lin–Martelli construction](https://arxiv.org/abs/2610.15698).
+
 ## Entry template
 
 - Working name and the obstacle in plain language
