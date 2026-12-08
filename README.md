@@ -169,6 +169,15 @@ The public field guide is distinct from the private theorem-candidate workflow. 
 **Breaks if:** The larger budget is already needed near the first cutoff or the margin can fall after the second one.  
 **Example and status:** [Erdős #855: two-cutoff assembly](https://github.com/Svyable/formal-conjectures/blob/6fd79aa45e11484e206efc2cb66820aa6298fc9f/research/erdos-855/Reduction.lean). The abstract transfer is Lean-checked with standard axioms. The application to the published RH variants of Chahal–Elma–Fellini–Vatwani–Vo is not yet fully Lean-checked.
 
+## When nearby periods drift too slowly to open a gap
+
+### Three-modulus beat gap
+**Obstacle:** A large density of allowable local residues says little about the next allowable integer at a prescribed endpoint.  
+**Move:** Give three nearby square moduli different marked phases. Two force any survivor into a narrow middle strip; the third excludes it. In coordinates `j = mq + d`, the competing residues move by only `mΔ`, so the exclusion persists for order `q²/Δ` offsets.  
+**Needs:** Saturated local half-intervals, nearby moduli, and a realization argument putting the marked phases at the actual maximum of a genuine seed.  
+**Breaks if:** The moduli drift apart too quickly, or the desired comparison requires finer control of the endpoint than the realization supplies.  
+**Example and status:** [Erdős #1103: three-modulus construction](https://github.com/Svyable/formal-conjectures/blob/61068a56cd96bca1b13038cc1edca9756f02bccb/research/erdos-1103/THREE-MODULUS-BEAT-GAP.md). Written proof of an order k³ᐟ²/log k lower gap for some size-(k) seeds, with 819,815 exact modular checks. This is not a lower bound for the greedy sequence.
+
 ## Entry template
 
 - Working name and the obstacle in plain language
