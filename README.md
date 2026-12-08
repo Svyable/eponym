@@ -147,6 +147,20 @@ The same counts and maximum gaps were reproduced with a separate bitset implemen
 **Breaks if:** Even one index is unaccounted for, a divisor equals its candidate, or a passed Fermat test is treated as evidence of primality. A counterexample does not prove it is the least one.
 **Example and status:** [Sun's OEIS A234360 conjecture 4, replay package](https://github.com/Svyable/formal-conjectures/tree/81b8021bf61b339f20e057401cb4dd2b9dd6b3f1/research/oeis-a234360). At n=3998, our separate GMP replay eliminated all 3997 indices: 3430 proper divisors, 565 failed base-2 Fermat tests, and 2 nonsquares. This reproduces the result first reported by Dev Pratap Singh on 2026-11-26; [original pinned Lean proof](https://github.com/DevSingh05/oeis-a234360/blob/2dd137006c176c1b8780f50452e9a102f695d80c/OeisA234360/Main.lean), [external kernel-check receipt and review](https://isitsolved.com/journal/2611.00360/three-of-the-four-assertions-of-suns-conjecture-3-28-oeis). Our Lean bridge is committed but not independently elaborated; the original proof has an external verification receipt. The replay package documents a guard added after the run and a separate check that it does not exclude any candidate. Neither novelty nor minimality is claimed.
 
+## When a finite menu of additive shifts appears to cover everything
+
+### Inert-prime shift fence
+
+**Obstacle:** Exact scans suggest that a small fixed set of third indices may suffice in a universal ternary polygonal sum. A finite prefix cannot establish this.
+
+**Move:** Complete the square in the first two summands. Assign a distinct inert prime to each shift in the proposed finite menu. Use CRT modulo the squares of those primes to force the corresponding binary norms to have valuation one. An inert prime dividing a binary norm divides both coordinates, so valuation one is impossible.
+
+**Needs:** An exact binary-norm identity, infinitely many suitable inert primes not dividing the affine scaling coefficient, and a finite menu. For exact membership in the A255916 bases, the parity and congruence conditions must also recover the original signed and ordinary index domains.
+
+**Breaks if:** A prime splits or ramifies, a scaling coefficient is noninvertible, or the argument is used to exclude an unbounded menu. Excluding all indices up to B does not imply that the full ternary sum fails.
+
+**Example and status:** [A255916 binary norm reduction and CRT obstruction](https://github.com/Svyable/formal-conjectures/blob/f27837c89e1cf060f65f715b9b2ff6d242acc6a5/research/oeis-a255916/BINARY-NORM.md). Written proof: for each of the nine unlisted triples and every B, infinitely many n admit no representation with third index at most B. Exact C++ replay found no unrestricted gap through 100,000,000 for any triple; independent binary membership checks agreed through 100,000. CRT certificates exclude indices 0–33 at explicit large integers. The [Lean algebraic core](https://github.com/Svyable/formal-conjectures/blob/f27837c89e1cf060f65f715b9b2ff6d242acc6a5/research/oeis-a255916/NormObstruction.lean) is a candidate, not kernel-replayed. The original conjectures remain open. Classical inputs: quadratic norm anisotropy, binary form classification, Dirichlet's theorem, CRT. No novelty or priority claim. AI assistance: ChatGPT GPT-6.2.
+
 ## Private discovery intake
 
 The public field guide is distinct from the private theorem-candidate workflow. See [Private Eponym — draft intake and publication specification](PRIVATE_EPONYM.md) for the proposed Markdown spread, JSON interchange format, evidence, review and explicit release controls. Do not commit private research payloads to this public repository.
