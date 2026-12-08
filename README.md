@@ -40,6 +40,15 @@ Names here are working handles, not eponyms in the historical sense. They do not
 **Breaks if:** The extension lemma lacks global tail control, or an argument needs a uniform bound on the size of the realizing seeds.
 **Example and status:** [Erdős #1103/#1109: squarefree extension pressure](erdos/squarefree-extension-pressure.md). Written proof of the exact minimum of the legal-extension density for a seed of size k, with its leading exponential rate. This does not settle the infinite growth question.
 
+## When one pair of statistics must bound two different norms
+
+### Hardy split-tail sandwich
+**Obstacle:** A ratio of two matrix norms must stay at most 1 uniformly in dimension, but no single estimate controls numerator and denominator at the same time across the middle range of the spectrum.
+**Move:** Split the spectrum into a head and a tail, and summarize the tail by the same two statistics (its mass and a moment). Bound the numerator from above and the denominator from below with those statistics. The bracket is affine in one statistic and decreasing in the other, so a finite box cover of the middle strip, checked in certified arithmetic, closes the ratio for every dimension at once.
+**Needs:** A dimension-free comparison (for example a gamma-tail or Jensen bound) for each side, monotone dependence of the dimension factor so one cutoff dimension covers everything above it, and separate arguments for the low and high ends of the strip.
+**Breaks if:** The two tail bounds depend on the dimension, or the strip near its lower edge contains spectra that can only occur in smaller dimensions. There the margin vanishes; for n = 33–34 the cover fails near m = 1/4 unless q ≥ 1/6 is enforced.
+**Example and status:** [Kovalev's real upper Hardy inequality (6.6), all n ≥ 3](https://github.com/Svyable/unsolved-math-lab/blob/50767eb6cb6b14099d5b31e8db507b3ec918fefe/research/hardy-matrix-upper/ALL-DIMENSIONS.md), from arXiv:2607.17373 §6. The proof is computer-assisted and unrefereed. An [independent audit](https://github.com/Svyable/unsolved-math-lab/pull/20) found no gap: it replayed the 244 boxes in ball arithmetic and Lean-checked 20 supporting lemmas, including the sandwich and the box coverage. The Lean check ran locally and is not in CI. The extremal-spectrum bound, the monotonicity of F_n and the half-moment integral are checked by hand only.
+
 ## Entry template
 
 - Working name and the obstacle in plain language
