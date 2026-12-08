@@ -1,6 +1,6 @@
 # Logarithmic obstructions to bounded-index polygonal representations
 
-**Attribution:** Svyable research project (Sven Hardy Benson). Proof developed by ChatGPT GPT-6.2 in an AI-assisted research session, 8 December 2026. This is a timestamped research contribution, not a claim of human-only authorship, established novelty, or independent acceptance. Version 1.
+**Attribution:** Svyable research project (Sven Hardy Benson). Proof developed by ChatGPT GPT-6.2 in an AI-assisted research session, 8 December 2026. This is a timestamped research contribution, not a claim of human-only authorship, established novelty, or independent acceptance. Version 2 (8 December 2026): quantitative refinement, additional prior art and replay record. [Version 1](https://github.com/Svyable/eponym/blob/f165d0021642e4c57e0d61ed33432e0f7a258e2f/number-theory/logarithmic-polygonal-obstruction.md) is retained.
 
 ## Abstract
 
@@ -16,7 +16,7 @@ and for all integers z and nonnegative integers x,y with y≤Y,
 
     n ≠ P_5(z)+P_3(x)+P_k(y).
 
-Equivalently, along an unbounded sequence of targets n, either n has no representation at all, or every representation has y>c_k log n for some c_k>0. This statement does not assert that any particular triple is universal.
+In particular, along an unbounded sequence of targets n, either n has no representation at all, or every representation has y>c_k log n for some c_k>0. This statement does not assert that any particular triple is universal.
 
 ## Proof
 
@@ -48,6 +48,22 @@ The first term is at most 2Z log Z=o(Y), even without a prime estimate; the seco
 
 **5. Finish.** Each index 0≤y≤Y was either removed by a small prime or assigned a cleanup prime. Its residual satisfies the exact-once divisibility obstruction of step 1. Thus no permitted representation exists. As Y grows, n≥Y² tends to infinity and log n≤C_kY, so every possible representation has y>Y≥(log n)/C_k. ∎
 
+## Quantitative refinement (version 2)
+
+The preceding proof yields a more precise constant. Write B_k for the set of primes p≥5 with p≡2 mod 3 and p not dividing k−2, and δ_p=2(p−1)/(p(p+1)). Define
+
+    L_k = lim_{Z→∞} (log Z) ∏_{p∈B_k, p≤Z}(1−δ_p).
+
+This limit exists and is strictly positive: (1−δ_p)/(1−1/p)^2=1+O(p^(-2)), so the ratio product converges absolutely to a positive number. Mertens' theorem for arithmetic progressions gives a positive finite limit for (log Z) times the square of the product of (1−1/p) over p≡2 mod 3. Omitting 2 and the finitely many prime divisors of k−2 only multiplies the limit by positive finite factors.
+
+**Refinement.** For every ε>0 and every sufficiently large Y there is an obstructed n with
+
+    P_k(Y)+Y² ≤ n ≤ exp((2L_k+ε)Y).
+
+Proof: in steps 2–3 instead take Z=floor(Y/(log Y)^2). Then log Z/log Y→1, and the remaining count satisfies R≤(L_k+o(1))Y/log Y. Fix a real A>1+2L_k. By the prime number theorem in the progression 2 mod 3, the number of available inert primes in (Y,AY] is ((A−1)/2+o(1))Y/log Y. This is greater than R for sufficiently large Y. Use distinct such primes in step 4. The small-prime contribution to log M is bounded by 2Z log Z=o(Y). The cleanup contribution is at most 2R log(AY)≤(2L_k+o(1))Y. As before, choosing the CRT representative at or above P_k(Y)+Y² costs only an additive polynomial in Y, so log n≤(2L_k+o(1))Y. This proves the refinement. ∎
+
+Define H_k(n) to be the least permitted third index, with +∞ if no representation exists. It follows that limsup_{n→∞} H_k(n)/log n ≥ 1/(2L_k), interpreting the limsup in the extended reals. In particular this is a lower bound even when all n are representable. No claim of optimality is made. The constant is explicit as a convergent normalized prime product, not an evaluated decimal.
+
 ## Significance and limitations
 
 The proof applies to every ordinary polygonal order k≥3, including the outstanding (5,3,57) candidate from [DeepMind issue #9678](https://github.com/google-deepmind/formal-conjectures/issues/9678). It is independent of an affirmative universality result. The improvement comes from choosing the shift residue from the polynomial's image, doubling the local covering probability relative to a uniform residue, and then using inexpensive CRT cleanup. The theorem does not give an upper bound for the least index, determine a sharp asymptotic, or settle Sun's classifications. No explicit value of C_k is claimed.
@@ -57,13 +73,18 @@ The proof applies to every ordinary polygonal order k≥3, including the outstan
 - K. S. Williams, [Mertens' theorem for arithmetic progressions](https://people.math.carleton.ca/~williams/papers/pdf/057.pdf), J. Number Theory 6 (1974), 353–359.
 - PNT in arithmetic progressions, e.g. [MIT 18.785 lecture notes on primes in arithmetic progressions](https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf).
 - Related gap constructions: R. Dietmann, C. Elsholtz, A. Kalmynin, S. Konyagin, J. Maynard, [Longer gaps between values of binary quadratic forms](https://doi.org/10.1093/imrn/rnac130), IMRN 2023. This is important prior art for CRT obstructions involving binary quadratic forms.
+- A. B. Kalmynin and S. V. Konyagin, [A polynomial analogue of Jacobsthal function](https://doi.org/10.4213/im9467e), Izvestiya: Mathematics 88:2 (2024), 225–235; [preprint](https://arxiv.org/abs/2302.00459). Particularly close prior art: polynomial shifts, maximizing finite-field fibers, sieve products and assigning spare primes to uncovered indices. Their general Jacobsthal definition requires a common prime divisor, whereas our argument forces an inert prime to occur exactly once (a condition modulo its square). Their result cannot simply be substituted without checking the prime restriction and valuation requirement. The present manuscript does not claim novelty of the underlying covering technique. Dietmann et al.'s published Theorem 5 also gives logarithmic-length obstructions for sparse power shifts of sums of two squares. Originality of the exact polygonal application and of the constant above remains open to review.
 - K. Ford, S. Konyagin, J. Maynard, C. Pomerance, T. Tao, [Long gaps in sieved sets](https://math.dartmouth.edu/~carlp/longgaps.pdf). Related general sieve-covering techniques.
 - Predecessor within this project: [Inert-prime prefix obstruction](inert-prime-prefix-obstruction.md), the fixed finite-prefix result and norm bridge.
 
-The specific quadratic-image covering argument and logarithmic index bound are the contribution presented here. A targeted literature search did not establish a prior statement identical to this theorem; that is not an exhaustive novelty review. No priority or eponym claim is asserted pending independent review.
+The contribution under review is the exact restricted-prime and exact-valuation polygonal application and its quantitative bound. A targeted literature search found closely related work, but did not establish whether the specific result is already known or follows routinely from prior theorems. That search is not an exhaustive novelty review. No priority or eponym claim is asserted pending independent review.
 
 ## Evidence and review status
 
 The accompanying [Python certificate construction](verify-logarithmic-obstruction.py) constructs and exhaustively checks finite prefixes at k=57, using greedy residue selection and CRT. It was executed for Y=32,100,256,512,1024. It verifies actual exact-once divisibilities, not asymptotic constants. These checks support the construction; the general theorem is a written proof using the cited classical estimates. The theorem is not yet independently reviewed or Lean-formalized; the existing norm-obstruction Lean candidate is [fork PR #11](https://github.com/Svyable/formal-conjectures/pull/11). No kernel-verification claim is made for this theorem.
 
 Requested independent review: assess the quadratic-image covering lemma, asymptotic height bound and related prior art, then determine whether this is an original mathematical contribution appropriate for a citable registry or publication.
+
+## Version 2 replay and submission status
+
+Re-executed the original Python generator at Y=32,100,256,512,1024: all assertions passed. The remaining counts before cleanup were 33,101,257,455,771 respectively. A separate exact enumeration verified the image-size identity and averaging bound in 1,245 cases across k=3,…,65, seven inert primes 5,11,17,23,29,41,47 (excluding primes dividing k−2), and three deterministic finite test sets. See [audit-image-cover.py](audit-image-cover.py). These are same-session author-side checks, not independent acceptance. Palomar's [submission requirements](https://palomar-registry.org/how-to-submit) require a complete Lean proof, Challenge and Solution, Comparator configuration, metadata and license. No submission has been made: the full analytic theorem has no kernel-checked formalization yet, and a finite special-case proof would not be equivalent. Independent review remains requested at [Eponym issue #17](https://github.com/Svyable/eponym/issues/17).
