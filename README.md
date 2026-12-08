@@ -63,6 +63,15 @@ Names here are working handles, not eponyms in the historical sense. They do not
 
 **Example and status:** [LB-007 four-torus certificate and geometric argument](https://github.com/Svyable/unsolved-math-lab/blob/7f76dca55c13b9aa0c8f59101c70b8550939bbbe/research/4d-topology/LB007-FOUR-TORI.md). Four explicit six-edge polygons have crossing-free link diagrams and nonzero components in four one-dimensional character spaces. The finite checker was author-replayed; the geometric bridge and resulting obstruction to making twenty genus-three branch surfaces symplectic remain independently unreviewed. No Lean verification, novelty or priority claim. Classical inputs: character averaging, Poincaré duality, Seiberg–Witten adjunction (see [Ozsváth–Szabó](https://arxiv.org/abs/math/0005268)), and the [Lin–Martelli construction](https://arxiv.org/abs/2610.15698).
 
+## When a finite witness search looks universally sufficient
+
+### Finite-witness CRT obstruction
+**Obstacle:** Every tested input is solved by a small menu of auxiliary witnesses.
+**Move:** Choose distinct prime-power obstructions for the finitely many witnesses and combine them by CRT.
+**Needs:** Solvable exclusion congruences and compatible input domain.
+**Breaks if:** The local exclusions are not independent, or the conclusion is extended to unbounded witnesses.
+**Example and status:** [Classical CRT obstruction](number-theory/finite-witness-crt-obstruction.md), motivated by the public A255916 issue. Explanatory proof pattern only; no Lean or novelty claim.
+
 ## Private discovery intake
 
 The public field guide is distinct from the private theorem-candidate workflow. See [Private Eponym — draft intake and publication specification](PRIVATE_EPONYM.md) for the proposed Markdown spread, JSON interchange format, evidence, review and explicit release controls. Do not commit private research payloads to this public repository.
