@@ -73,6 +73,15 @@ Names here are working handles, not eponyms in the historical sense. They do not
 **Breaks if:** The larger witness may exceed the upper bound, or if a proposed factor equals the number it divides. Passing one boundary test does not imply the universal property.
 **Example and status:** [Erdős #17 — boundary obstruction](erdos/cluster-prime-boundary-obstruction.md). The written argument excludes every integer of the form (210k+97) from being a cluster prime. The [Lean candidate](https://github.com/Svyable/formal-conjectures/blob/f51cdd502376dba6eba147648e0f3ebcd0e5a3ac/FormalConjectures/ErdosProblems/17.lean) is committed; [PR #4](https://github.com/Svyable/formal-conjectures/pull/4) awaits pinned-toolchain verification. The infinitude conjecture remains open. Boundary restrictions are classical; see Elsholtz (2003). No priority claim.
 
+## When a parameter search has no apparent upper bound
+
+### Polygonal gap fence
+**Obstacle:** Universality is classified over arbitrarily large polygonal orders, so a finite numerical search cannot exclude all untested pairs.
+**Move:** Identify an integer missed by the first summands plus the parameter-independent initial values of the remaining summand. Its next value then forces a finite upper bound on the parameter.
+**Needs:** Nonnegative summands, a uniform initial segment, and exhaustive bounds on the indices for the gap witness.
+**Breaks if:** Signed summands permit cancellation, a negative index ray is missed, or the parameter changes the initial segment.
+**Example and status:** [Sun's polygonal classifications](number-theory/polygonal-gap-fence.md). Written finite reduction to 285 pairs; exact Python screening rules out 166 and leaves nine unlisted survivors. The [Lean candidate](https://github.com/Svyable/formal-conjectures/pull/5) is not yet kernel checked. No universality, novelty or priority claim.
+
 ## Private discovery intake
 
 The public field guide is distinct from the private theorem-candidate workflow. See [Private Eponym — draft intake and publication specification](PRIVATE_EPONYM.md) for the proposed Markdown spread, JSON interchange format, evidence, review and explicit release controls. Do not commit private research payloads to this public repository.
