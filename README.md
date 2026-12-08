@@ -136,7 +136,7 @@ for m, count, failures, last_gap in [(5, 67, 97, 923), (7, 52, 69, 1722)]:
     print(m, caps, survivors)
 ```
 
-The same counts and maximum gaps were reproduced with a separate bitset implementation. Remaining work: prove or refute universality for at least one unlisted surviving pair, with the ordinary-index restrictions preserved. A congruence-class reduction to a ternary quadratic form must not silently replace nonnegative ordinary indices by arbitrary integers.
+The same counts and maximum gaps were reproduced with a separate bitset implementation. Remaining work: prove or refute universality for at least one unlisted surviving pair, with the ordinary-index restrictions preserved. See the [supplementary gap-fence note](number-theory/polygonal-gap-fence.md) for tighter witness bounds (13 signed indices and 11 ordinary indices), a second replay, and the quadratic-form target for (5,3,57). A congruence-class reduction to a ternary quadratic form must not silently replace nonnegative ordinary indices by arbitrary integers.
 
 ## Private discovery intake
 
